@@ -208,7 +208,7 @@ export const bienestar = {
   introduccion:
     'Crear es una forma de mirar hacia adentro. La obra importa por lo que permite conocer, no por cómo queda.',
   cierre:
-    'Cualquier persona puede acercarse: quien quiera explorarse o quien atraviesa un momento en el que las palabras no alcanzan. El arte acompaña. No reemplaza un tratamiento psicológico o médico cuando hace falta.',
+    'Cualquier persona puede acercarse: quien quiera explorarse o quien atraviesa un momento en el que las palabras no alcanzan. El arte acompaña, no reemplaza un tratamiento psicológico o médico cuando hace falta.',
 }
 
 export const beneficios = [
