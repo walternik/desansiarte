@@ -62,6 +62,41 @@ body {
   }
 }
 
+/* ── Margaritas del pie: un giro breve, una después de la otra ── */
+
+@keyframes giro-margarita {
+  0% {
+    transform: rotate(0deg);
+  }
+  7.692% {
+    transform: rotate(-7deg);
+  }
+  15.385% {
+    transform: rotate(6deg);
+  }
+  23.077%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+[data-flor] {
+  transform-origin: center;
+  animation: giro-margarita 2.6s ease-in-out infinite;
+}
+
+[data-flor='margarita'] {
+  animation-delay: 0s;
+}
+
+[data-flor='margarita-violeta'] {
+  animation-delay: 0.6s;
+}
+
+[data-flor='margarita-azul'] {
+  animation-delay: 1.2s;
+}
+
 /* ── Tarjeta recurso — transición de hover ── */
 
 .tarjeta-recurso article {

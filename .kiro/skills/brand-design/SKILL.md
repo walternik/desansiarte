@@ -247,6 +247,7 @@ Van en `src/assets/imagenes/`, en WebP y sin texto incrustado. Son fotografías 
 - Esos íconos comparten tamaño, grosor de trazo y color. El área táctil es de al menos 44 px y cada enlace tiene nombre accesible.
 - El mail es un ícono de sobre, del mismo trazo, tamaño y color que Instagram, colocado junto al ícono de Facebook. La dirección no se muestra: vive en el nombre accesible del enlace y en el `mailto:`.
 - En el lugar que ocupaba el texto del mail hay tres margaritas decorativas, no son enlaces. La del centro es rosa, más grande. A su izquierda, una violeta más chica, subida respecto del centro de la rosa. A su derecha, una azul más chica, bajada respecto de ese mismo centro.
+- Cada una da un giro breve y vuelve a su lugar, en este orden: rosa, violeta, azul. No se mueven juntas. Con `prefers-reduced-motion`, quedan quietas.
 - En teléfono, logo, íconos y margarita se apilan. Desde tablet, el logo, los íconos al centro y la margarita van en una misma fila.
 - «Desansiarte ©» seguido del año calendario actual queda centrado bajo los íconos de contacto, en `text-sm`.
 - Texto y enlaces en violeta. Subrayado solo en hover y foco.

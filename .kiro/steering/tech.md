@@ -33,7 +33,7 @@ Tailwind CSS se utilizará para los estilos y el diseño responsive. Los colores
 - Las animaciones se implementan con CSS (`@keyframes` y transiciones), sin librerías de animación.
 - El fondo de Inicio es continuo y usa solo `transform` y `opacity`.
 - Las tarjetas de La propuesta se animan con una transición cada vez que el puntero entra: suben 6 px, la imagen escala a 1,04 y el fondo pasa de blanco a rosa. Al salir, vuelven al reposo.
-- Con `prefers-reduced-motion: reduce`, el fondo queda quieto y las tarjetas no se desplazan ni escalan.
+- Con `prefers-reduced-motion: reduce`, el fondo queda quieto, las tarjetas no se desplazan ni escalan y las margaritas del pie no giran.
 - Los elementos animados del fondo son decorativos y llevan `aria-hidden="true"`. Las tarjetas siguen siendo contenido legible en reposo.
 
 ## Navegación interna
