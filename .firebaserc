@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "desansiarte-sm"
+  },
+  "targets": {
+    "desansiarte-sm": {
+      "hosting": {
+        "produccion": [
+          "desansiarte"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
