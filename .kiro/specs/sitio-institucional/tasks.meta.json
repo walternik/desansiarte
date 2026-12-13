@@ -1,0 +1,120 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Preparar el proyecto": [
+      {
+        "executionId": "0a9875ec-9d89-4c12-b430-210870ef627a",
+        "chatSessionId": "sess_02249b94-0d61-4dec-acbb-1c33c88c40ba",
+        "timestamp": 1797135676284
+      },
+      {
+        "executionId": "0a9875ec-9d89-4c12-b430-210870ef627a",
+        "chatSessionId": "sess_02249b94-0d61-4dec-acbb-1c33c88c40ba",
+        "timestamp": 1797136164760
+      }
+    ],
+    "2.1 Crear las cinco imágenes de la práctica": [
+      {
+        "executionId": "614e9f87-5e80-4ae2-b646-6b635158ff14",
+        "chatSessionId": "sess_fbf5b948-584d-4b1e-8b9c-c63abce6696f",
+        "timestamp": 1797136190371
+      },
+      {
+        "executionId": "614e9f87-5e80-4ae2-b646-6b635158ff14",
+        "chatSessionId": "sess_fbf5b948-584d-4b1e-8b9c-c63abce6696f",
+        "timestamp": 1797136299659
+      }
+    ],
+    "2.2 Escribir las pruebas y los datos": [
+      {
+        "executionId": "614e9f87-5e80-4ae2-b646-6b635158ff14",
+        "chatSessionId": "sess_fbf5b948-584d-4b1e-8b9c-c63abce6696f",
+        "timestamp": 1797136302106
+      },
+      {
+        "executionId": "614e9f87-5e80-4ae2-b646-6b635158ff14",
+        "chatSessionId": "sess_fbf5b948-584d-4b1e-8b9c-c63abce6696f",
+        "timestamp": 1797136388844
+      }
+    ],
+    "2. Crear las imágenes y los datos de la página": [
+      {
+        "executionId": "614e9f87-5e80-4ae2-b646-6b635158ff14",
+        "chatSessionId": "sess_fbf5b948-584d-4b1e-8b9c-c63abce6696f",
+        "timestamp": 1797136389016
+      }
+    ],
+    "3. Implementar el header": [
+      {
+        "executionId": "d8ebd672-0126-4417-a372-d0ca2af27503",
+        "chatSessionId": "sess_fc187dd6-7e67-4910-8c19-4b69ea47666d",
+        "timestamp": 1797136409689
+      },
+      {
+        "executionId": "d8ebd672-0126-4417-a372-d0ca2af27503",
+        "chatSessionId": "sess_fc187dd6-7e67-4910-8c19-4b69ea47666d",
+        "timestamp": 1797136569027
+      }
+    ],
+    "4. Implementar la sección Inicio con el fondo animado": [
+      {
+        "executionId": "b2f1b097-89b4-4951-acf1-9ebfca2f9002",
+        "chatSessionId": "sess_4884b227-95a5-4d90-a19b-7033b66d6a08",
+        "timestamp": 1797136597466
+      },
+      {
+        "executionId": "b2f1b097-89b4-4951-acf1-9ebfca2f9002",
+        "chatSessionId": "sess_4884b227-95a5-4d90-a19b-7033b66d6a08",
+        "timestamp": 1797136694733
+      }
+    ],
+    "5. Implementar la sección La propuesta": [
+      {
+        "executionId": "b75317ae-653e-41ef-9cbb-dcbe98e08c20",
+        "chatSessionId": "sess_3b950b44-92f4-44ab-bfa1-aad617675b67",
+        "timestamp": 1797136750099
+      },
+      {
+        "executionId": "b75317ae-653e-41ef-9cbb-dcbe98e08c20",
+        "chatSessionId": "sess_3b950b44-92f4-44ab-bfa1-aad617675b67",
+        "timestamp": 1797137142251
+      }
+    ],
+    "6. Implementar la sección El bienestar": [
+      {
+        "executionId": "562fbb3a-74e9-4e91-a29b-e72e10c4948f",
+        "chatSessionId": "sess_c883227c-c1dd-4f7b-a180-ebf24eaf6cba",
+        "timestamp": 1797137153858
+      },
+      {
+        "executionId": "562fbb3a-74e9-4e91-a29b-e72e10c4948f",
+        "chatSessionId": "sess_c883227c-c1dd-4f7b-a180-ebf24eaf6cba",
+        "timestamp": 1797137202965
+      }
+    ],
+    "7. Implementar el footer": [
+      {
+        "executionId": "65420086-892d-485c-a3ca-e6a56a39bca8",
+        "chatSessionId": "sess_76b15d50-d942-4585-9984-80ffe546b28b",
+        "timestamp": 1797137222163
+      },
+      {
+        "executionId": "65420086-892d-485c-a3ca-e6a56a39bca8",
+        "chatSessionId": "sess_76b15d50-d942-4585-9984-80ffe546b28b",
+        "timestamp": 1797137313132
+      }
+    ],
+    "8. Armar la página y verificar": [
+      {
+        "executionId": "06aafaa5-d87d-484d-a226-22105defa3f6",
+        "chatSessionId": "sess_5519deb6-7b80-4b8d-9095-989c6436e813",
+        "timestamp": 1797137328162
+      },
+      {
+        "executionId": "06aafaa5-d87d-484d-a226-22105defa3f6",
+        "chatSessionId": "sess_5519deb6-7b80-4b8d-9095-989c6436e813",
+        "timestamp": 1797137740822
+      }
+    ]
+  }
+}

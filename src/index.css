@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  /* Brand color tokens */
+  --color-lila: #e2cbf7;
+  --color-violeta: #402761;
+  --color-blanco: #ffffff;
+  --color-celeste: #b6cef1;
+  --color-azul: #5b7396;
+  --color-rosa: #fccffc;
+  --color-rosa-flor: #e989d4;
+  --color-crema: #f7f2fb;
+  --color-violeta-profundo: #2e1a45;
+
+  /* Typography */
+  --font-family-heading: 'Fraunces', 'Lora', ui-serif;
+  --font-family-body: 'Nunito Sans', 'DM Sans', ui-sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-family-body);
+}
+
+body {
+  margin: 0;
+}
+
+/* ── Keyframes del fondo animado ── */
+
+@keyframes pulso-acuarela {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes deriva-trazo {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(6px, -4px);
+  }
+  66% {
+    transform: translate(-4px, 6px);
+  }
+}
+
+@keyframes flotar-recorte {
+  0%, 100% {
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translate(0, -8px) rotate(var(--rot, 0deg));
+  }
+}
+
+/* ── Tarjeta recurso — transición de hover ── */
+
+.tarjeta-recurso article {
+  transition: transform 250ms ease, background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.tarjeta-recurso__imagen {
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+  .tarjeta-recurso:hover article {
+    transform: translateY(-6px);
+    background-color: var(--color-rosa);
+    box-shadow: 0 8px 24px rgba(64, 39, 97, 0.12);
+  }
+
+  .tarjeta-recurso:hover .tarjeta-recurso__imagen {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
