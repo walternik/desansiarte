@@ -86,54 +86,21 @@ function DibujoFlor({ className }) {
   )
 }
 
-function DibujoPerro({ className }) {
+function DibujoBarco({ className }) {
   return (
-    <Trazo className={className} vista="0 0 96 64">
-      <path d="M18 16c-8-5-3-14 5-10" />
-      <circle cx="20" cy="26" r="10" />
-      <circle cx="17" cy="24" r="1.2" fill="currentColor" stroke="none" />
-      <path d="M12 29c-6 .8-8 5-5 7" />
-      <circle cx="7" cy="34" r="1.2" fill="currentColor" stroke="none" />
-      <path d="M29 30c2 2 5 2 8 1" />
-      <ellipse cx="58" cy="36" rx="20" ry="12" />
-      <path d="M76 30c8-2 14-9 11-15" />
-      <path d="M44 47c-.6 5 .5 9-.3 13" />
-      <path d="M54 48c.5 5-.2 9 .4 13" />
-      <path d="M68 46c.7 5 .2 9 1.1 13" />
+    <Trazo className={className} vista="0 0 96 72">
+      <path d="M48 6 L22 40 L74 40 Z" />
+      <path d="M48 6 L48 40" />
+      <path d="M16 40 L80 40 L64 62 L32 62 Z" />
     </Trazo>
   )
 }
 
-function DibujoAve({ className }) {
+function DibujoNube({ className }) {
   return (
-    <Trazo className={className} vista="0 0 80 64">
-      <path d="M8 32c7-7 10-4 14-2" />
-      <path d="M10 40c7-1 10 3 14 1" />
-      <ellipse cx="36" cy="36" rx="14" ry="9" />
-      <path d="M28 34c3-11 16-13 20-2" />
-      <circle cx="52" cy="28" r="7" />
-      <path d="M58 27c2.4.4 4.2.8 5.6 1.6" />
-      <path d="M58 31c2 .5 3.6.8 5 1.4" />
-      <circle cx="54" cy="26" r="1.1" fill="currentColor" stroke="none" />
-      <path d="M32 44c-.5 6-1.2 10-.2 13" />
-      <path d="M42 44c.6 6 .2 10 1.2 13" />
-      <path d="M30 57h6" />
-      <path d="M41 57h6" />
-    </Trazo>
-  )
-}
-
-function DibujoPersona({ className }) {
-  return (
-    <Trazo className={className}>
-      <circle cx="32" cy="13" r="6.5" />
-      <circle cx="29.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="34.5" cy="12" r="0.8" fill="currentColor" stroke="none" />
-      <path d="M29 16c1.2 1.1 3.2 1.2 4.6.1" />
-      <path d="M32 20c.8 6-.6 12 .4 16" />
-      <path d="M17 31c5-.8 9-1.4 15-.2 5.2 1 9.4.2 15 1.4" />
-      <path d="M32 36c-1.2 5.5-4.6 11-7.2 16" />
-      <path d="M32.6 36c1.6 5.6 5 10.6 9 15" />
+    <Trazo className={className} vista="0 0 88 100">
+      <path d="M18 48C8 48 6 34 16 30C14 16 30 10 40 22C44 10 60 10 66 22C76 16 80 30 72 40C78 48 70 58 58 54C54 62 36 62 30 52C22 58 10 54 18 48Z" />
+      <path d="M42 50 L32 68 L46 66 L30 90" />
     </Trazo>
   )
 }
@@ -148,12 +115,11 @@ function DibujosContacto() {
       <div data-lado="izquierda">
         <DibujoSol className="left-[2%] top-[7%] w-16 -rotate-12 lg:left-[5%] lg:w-28" />
         <DibujoFlor className="left-[6%] top-[40%] w-12 rotate-6 lg:left-[9%] lg:w-20" />
-        <DibujoPerro className="bottom-[22%] left-[1%] w-24 -rotate-6 lg:left-[4%] lg:w-36" />
+        <DibujoBarco className="bottom-[22%] left-[1%] w-24 -rotate-6 lg:left-[4%] lg:w-36" />
       </div>
       <div data-lado="derecha">
         <DibujoFlor className="right-[6%] top-[26%] w-16 -rotate-6 lg:right-[10%] lg:w-28" />
-        <DibujoAve className="right-[2%] top-[56%] w-20 -rotate-12 lg:right-[5%] lg:w-32" />
-        <DibujoPersona className="bottom-[3%] right-[10%] w-14 rotate-6 lg:right-[14%] lg:w-24" />
+        <DibujoNube className="right-[2%] top-[56%] w-24 -rotate-12 lg:right-[5%] lg:w-36" />
       </div>
     </div>
   )

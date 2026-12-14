@@ -42,7 +42,7 @@ describe('SeccionContacto', () => {
     expect(trampa.closest('[aria-hidden="true"]')).toBeInTheDocument()
   })
 
-  it('muestra seis dibujos inclinados, tres de cada lado, ocultos en el teléfono', () => {
+  it('muestra cinco dibujos inclinados, tres a la izquierda y dos a la derecha, ocultos en el teléfono', () => {
     render(<SeccionContacto />)
     const dibujos = document.querySelector('[data-dibujos-contacto]')
     expect(dibujos).toHaveClass('hidden', 'md:block')
@@ -52,7 +52,7 @@ describe('SeccionContacto', () => {
     const izquierda = dibujos.querySelector('[data-lado="izquierda"]')
     const derecha = dibujos.querySelector('[data-lado="derecha"]')
     expect(izquierda.querySelectorAll('svg')).toHaveLength(3)
-    expect(derecha.querySelectorAll('svg')).toHaveLength(3)
+    expect(derecha.querySelectorAll('svg')).toHaveLength(2)
 
     dibujos.querySelectorAll('svg').forEach((figura) => {
       expect(figura.getAttribute('class')).toMatch(/rotate/)

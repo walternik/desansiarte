@@ -106,7 +106,7 @@ La paleta es lila, violeta, blanco, celeste, azul y rosa, con crema y violeta pr
 4. WHEN el visitante envía nombre, correo válido y mensaje THEN el sistema SHALL publicar esos datos desde el navegador al endpoint de `contacto.formulario`, sin recargar la página, y SHALL mostrar «Listo. Tu mensaje llegó y te respondemos a la brevedad.»
 5. IF el envío falla THEN el sistema SHALL avisar con «No se pudo enviar. Probá de nuevo o escribinos a » seguido del mail, y SHALL conservar lo escrito.
 6. WHEN el formulario se muestra THEN el sistema SHALL incluir un campo honeypot de nombre `_gotcha`, oculto a la vista y a los lectores de pantalla. IF ese campo llega con texto THEN el sistema SHALL NOT llamar a Formspree y SHALL mostrar el mismo mensaje de éxito.
-7. WHEN la pantalla es de teléfono THEN el sistema SHALL ocultar los dibujos decorativos. WHEN el ancho alcanza tablet THEN el sistema SHALL mostrar seis dibujos de trazo suelto en azul, tres a cada lado del formulario, de tamaños distintos, sin alinear e inclinados: sol, flor y perro a la izquierda; flor, ave y persona a la derecha. SHALL ocultarlos a los lectores de pantalla y SHALL NOT dejar que intercepten clics.
+7. WHEN la pantalla es de teléfono THEN el sistema SHALL ocultar los dibujos decorativos. WHEN el ancho alcanza tablet THEN el sistema SHALL mostrar cinco dibujos de trazo suelto en azul, de tamaños distintos, sin alinear e inclinados: sol, flor y barco de papel a la izquierda; flor y nube con rayo a la derecha. SHALL ocultarlos a los lectores de pantalla y SHALL NOT dejar que intercepten clics.
 8. WHEN el enlace Contacto del header o el botón «Escribime» se elige THEN el sistema SHALL desplazar hasta esta sección, que lleva el id `contacto`.
 
 ## Métricas de éxito

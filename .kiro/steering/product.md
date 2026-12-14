@@ -57,7 +57,7 @@ El recorrido responde tres preguntas, en este orden:
 1. **Inicio.** Qué es este espacio y por qué el arte cuando faltan las palabras.
 2. **La propuesta.** Cómo se trabaja y con qué recursos. Va al medio porque son cuatro caminos paralelos: pintura, collage y modelado, escritura, música y movimiento. Las tarjetas se animan cada vez que el puntero pasa por encima. Mirar el panorama completo, el burnout, las enfermedades crónicas y los cuidadores familiares viven en la introducción de esta sección.
 3. **El bienestar.** Para qué puede servir el proceso y a quién acompaña. Cinco beneficios en lista y una frase clara: el arte acompaña y no reemplaza un tratamiento cuando hace falta.
-4. **Contacto.** Un formulario con nombre, correo y mensaje, y el mail escrito para quien prefiera escribir directo. El fondo es crema. Desde tablet, seis dibujos de trazo azul suelto acompañan el formulario, tres de cada lado.
+4. **Contacto.** Un formulario con nombre, correo y mensaje, y el mail escrito para quien prefiera escribir directo. El fondo es crema. Desde tablet, cinco dibujos de trazo azul suelto acompañan el formulario: tres a la izquierda y dos a la derecha.
 
 - **Header:** fondo lila, logo y enlaces a las cuatro secciones.
 - **Footer:** mismo lila, logo más chico, Instagram, Facebook y el mail. No es el destino del enlace Contacto.

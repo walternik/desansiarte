@@ -227,7 +227,7 @@ Son el único grupo de tarjetas del sitio y se animan cada vez que el puntero en
 
 - Fondo crema, título en violeta y la invitación en violeta. El mail de esa frase es un enlace `mailto:`.
 - El formulario apoya en una tarjeta blanca, con Nombre, Correo, Mensaje y el botón «Enviar» en violeta con texto blanco.
-- A los costados, desde tablet, seis dibujos de trazo suelto en azul, inclinados, de tamaños distintos y sin alinear. A la izquierda: sol, flor y perro. A la derecha: flor, ave y persona. En el teléfono no se muestran. Son decorativos: `aria-hidden` y sin recibir clics.
+- A los costados, desde tablet, cinco dibujos de trazo suelto en azul, inclinados, de tamaños distintos y sin alinear. A la izquierda: sol, flor y barco de papel. A la derecha: flor y nube con rayo. En el teléfono no se muestran. Son decorativos: `aria-hidden` y sin recibir clics.
 - El texto del formulario queda en una columna angosta al centro, para no pisar los dibujos.
 
 ### Imágenes

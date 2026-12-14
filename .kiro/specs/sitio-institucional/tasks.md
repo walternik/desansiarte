@@ -61,6 +61,6 @@
   - Crear `src/components/SeccionContacto.jsx` y su prueba.
   - Fondo crema, título «Contacto», invitación con el mail como `mailto:` y formulario de nombre, correo y mensaje que publica en Formspree sin salir de la página.
   - Honeypot `_gotcha`. Si viene completo, no se llama a Formspree. Si falta un campo o el correo no tiene formato, se avisa junto al campo y no se envía. Si el envío falla, se conserva lo escrito.
-  - Desde tablet, seis dibujos de trazo azul suelto, inclinados y de distinto tamaño: sol, flor y perro a la izquierda; flor, ave y persona a la derecha. En teléfono, ocultos.
+  - Desde tablet, cinco dibujos de trazo azul suelto, inclinados y de distinto tamaño: sol, flor y barco de papel a la izquierda; flor y nube con rayo a la derecha. En teléfono, ocultos.
   - El id `contacto` vive en esta sección. El enlace activo de Contacto usa el mismo umbral del 30 % que el resto.
   - _Requirements: 1.4, 5.3, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8_
