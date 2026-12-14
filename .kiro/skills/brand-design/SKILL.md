@@ -80,9 +80,9 @@ Cada color tiene una función fija.
 - Manchas decorativas de Inicio, detrás del texto y con opacidad baja.
 - No usarlo como color de texto.
 
-**Crema — fondo de Inicio**
+**Crema — fondo de Inicio y de Contacto**
 
-- Fondo de la primera sección.
+- Fondo de la primera sección y de la sección Contacto.
 - Texto y títulos en violeta.
 - El botón «Conocé la propuesta» usa fondo violeta y texto blanco. «Escribime» usa borde violeta y texto violeta.
 - Las manchas decorativas usan lila, celeste y rosa.
@@ -115,6 +115,7 @@ Cada color tiene una función fija.
 **Azul — detalle sobre blanco**
 
 - Íconos de los beneficios, filete bajo el título de El bienestar y borde fino de las imágenes de las tarjetas.
+- Dibujos decorativos de Contacto, del mismo trazo suelto. Van sobre crema y no son texto.
 - No es color de botón ni de párrafo.
 
 ## 4. Tipografía
@@ -220,7 +221,14 @@ Son el único grupo de tarjetas del sitio y se animan cada vez que el puntero en
 - Fondo blanco, título en violeta y un filete azul corto bajo el título.
 - Cinco beneficios en lista. Cada uno lleva un ícono azul de trazo suelto, título violeta y una frase breve. Los íconos son: una marca abierta (Expresión), un corazón irregular (Autoestima), dos olas (Calma), un pincel (Creatividad) y un ojo (Autoconocimiento).
 - Estos ítems no usan la animación de las tarjetas del medio. La sección se lee en calma.
-- Un párrafo de cierre. El contacto queda en el footer, sin botón en esta sección.
+- Un párrafo de cierre. Esta sección no lleva botón de contacto. El formulario es la sección siguiente.
+
+### Contacto
+
+- Fondo crema, título en violeta y la invitación en violeta. El mail de esa frase es un enlace `mailto:`.
+- El formulario apoya en una tarjeta blanca, con Nombre, Correo, Mensaje y el botón «Enviar» en violeta con texto blanco.
+- A los costados, desde tablet, seis dibujos de trazo suelto en azul, inclinados, de tamaños distintos y sin alinear. A la izquierda: sol, flor y perro. A la derecha: flor, ave y persona. En el teléfono no se muestran. Son decorativos: `aria-hidden` y sin recibir clics.
+- El texto del formulario queda en una columna angosta al centro, para no pisar los dibujos.
 
 ### Imágenes
 
@@ -260,9 +268,10 @@ La página sigue este orden:
 2. Inicio sobre crema, con manchas suaves y la imagen del espacio.
 3. La propuesta sobre celeste, con cuatro tarjetas blancas que reaccionan al mouse.
 4. El bienestar sobre blanco, con los cinco beneficios en lista.
-5. Footer lila con logo, íconos de contacto y la margarita.
+5. Contacto sobre crema, con el formulario en una tarjeta blanca y dibujos de trazo azul a los costados desde tablet.
+6. Footer lila con logo, íconos de contacto y la margarita.
 
-El paso de crema a celeste y de celeste a blanco marca cada sección sin oscurecer la página. El lila abre y cierra.
+El paso de crema a celeste, de celeste a blanco y de blanco otra vez a crema marca cada sección sin oscurecer la página. El lila abre y cierra.
 
 Mantener consistencia en espaciados, tipografía, bordes, botones e íconos. Usar un ancho máximo de contenido uniforme (`max-w-6xl`) y márgenes laterales iguales.
 

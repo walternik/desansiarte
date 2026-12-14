@@ -103,7 +103,7 @@ function RamoDeMargaritas() {
 
 export function PieDePagina() {
   return (
-    <footer id="contacto" className="bg-lila py-8 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-lila py-8 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         {/* En móvil se apilan. Desde tablet, el copyright queda bajo los íconos. */}
         <div className="flex flex-col items-center gap-6 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-x-6 md:gap-y-4">

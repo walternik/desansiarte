@@ -2,7 +2,7 @@
 
 ## Overview
 
-Esta etapa publica el sitio institucional de Desansiarte como una SPA de una sola página, sin backend ni enrutador. Lucía entiende qué ofrece el espacio desde el celular. Martín revisa la propuesta y escribe desde el footer.
+Esta etapa publica el sitio institucional de Desansiarte como una SPA de una sola página, sin backend propio ni enrutador. Lucía entiende qué ofrece el espacio desde el celular. Martín revisa la propuesta y escribe desde el formulario de Contacto.
 
 El sitio usa JavaScript, React, Vite y Tailwind CSS, sin TypeScript. Los textos y las listas están en archivos de datos y los componentes solo los muestran.
 
@@ -11,18 +11,18 @@ La identidad visual sale de la skill `.kiro/skills/brand-design/SKILL.md`: lila,
 ### Decisiones
 
 - La página es una sola vista. Los enlaces del header son anclas a `#inicio`, `#propuesta`, `#bienestar` y `#contacto`. No se instala un enrutador.
-- Contacto es el footer. El cuerpo tiene tres secciones: Inicio, La propuesta y El bienestar.
+- Contacto es una sección del cuerpo, con fondo crema y el id `contacto`. El footer no usa ese id. El cuerpo tiene cuatro secciones: Inicio, La propuesta, El bienestar y Contacto.
 - Inicio responde qué es el espacio. La propuesta, en el medio, responde con qué recursos se trabaja y concentra las tarjetas con hover. El bienestar responde para qué sirve y a quién acompaña, sin listar diagnósticos.
 - El logo tiene fondo lila incorporado. Aparece solo en el header y en el footer, ambos `#e2cbf7`. No se coloca sobre crema, blanco, celeste ni violeta.
 - El logo del header mide `h-16` en móvil y `h-20` en escritorio. El del footer mide `h-12` en móvil y `h-14` en escritorio. El `scroll-margin-top` de las anclas cubre la altura completa del header.
 - El header es `sticky`. Un borde inferior violeta al 15 % de opacidad lo separa del contenido al desplazarse.
-- El enlace activo se calcula con `IntersectionObserver` en el hook `useSeccionActiva`. Es lo único que usa estado de React en la página, junto con el menú móvil.
+- El enlace activo se calcula con `IntersectionObserver` en el hook `useSeccionActiva`. El menú móvil y el envío del formulario también usan estado local.
 - El fondo de Inicio es CSS puro con `transform` y `opacity`. No hay librerías de animación ni canvas.
 - Las tarjetas de La propuesta usan una transición CSS. Cada entrada del puntero eleva la tarjeta 6 px, escala la imagen a 1,04 y pasa el fondo de blanco a rosa. No es una animación de una sola vez al entrar en pantalla.
 - Con `prefers-reduced-motion: reduce`, el fondo queda quieto y las tarjetas no se desplazan ni escalan.
 - Las imágenes son WebP locales en `src/assets/imagenes/`. Cada lista de datos importa su archivo, de modo que Vite lo incluya en el build y verifique que exista.
-- El contacto es real y vive en `src/data/contacto.js`. No hay teléfonos ni LinkedIn.
-- El contenido está en español rioplatense. El `h1` es «Arteterapia». Debajo, «Cuando las palabras no alcanzan» usa el mismo tamaño que el título «La propuesta». Los títulos de las otras dos secciones son «La propuesta» y «El bienestar».
+- El contacto es real y vive en `src/data/contacto.js`: mail, redes y el endpoint público de Formspree. No hay teléfonos ni LinkedIn. El envío es un `fetch` desde el navegador, sin SDK y sin backend propio.
+- El contenido está en español rioplatense. El `h1` es «Arteterapia». Debajo, «Cuando las palabras no alcanzan» usa el mismo tamaño que el título «La propuesta». Los otros títulos de sección son «La propuesta», «El bienestar» y «Contacto».
 - La voz habla de personas que se acercan. El cierre de El bienestar dice que el arte acompaña y no reemplaza un tratamiento psicológico o médico cuando hace falta.
 
 Si alguna de estas reglas no coincide con lo esperado, se puede volver a los requisitos antes de armar el plan.
@@ -37,6 +37,7 @@ flowchart TD
     Inicio[SeccionInicio]
     Propuesta[SeccionPropuesta]
     Bienestar[SeccionBienestar]
+    ContactoSeccion[SeccionContacto]
     Pie[PieDePagina]
     Fondo[FondoAnimado]
   end
@@ -57,6 +58,8 @@ flowchart TD
   App --> Inicio
   App --> Propuesta
   App --> Bienestar
+  App --> ContactoSeccion
+  ContactoSeccion --> DatosContacto
   App --> Pie
   Inicio --> Fondo
   Encabezado --> HookActiva
@@ -67,7 +70,7 @@ flowchart TD
   Pie --> DatosContacto
 ```
 
-`App` ordena el header, el `main` con las tres secciones y el footer. No hay estado compartido: cada componente lee su propio archivo de datos.
+`App` ordena el header, el `main` con las cuatro secciones y el footer. No hay estado compartido: cada componente lee su propio archivo de datos. El estado del envío vive solo en `SeccionContacto`.
 
 ### Estructura de la página
 
@@ -77,7 +80,8 @@ flowchart TD
 | Cuerpo, sección 1 | `SeccionInicio` | Crema `#F7F2FB` | `#inicio` |
 | Cuerpo, sección 2 | `SeccionPropuesta` | Celeste `#b6cef1` | `#propuesta` |
 | Cuerpo, sección 3 | `SeccionBienestar` | Blanco `#FFFFFF` | `#bienestar` |
-| Footer | `PieDePagina` | Lila `#e2cbf7` | `#contacto` |
+| Cuerpo, sección 4 | `SeccionContacto` | Crema `#F7F2FB` | `#contacto` |
+| Footer | `PieDePagina` | Lila `#e2cbf7` | — |
 
 ## Components and Interfaces
 
@@ -90,7 +94,8 @@ Todos los componentes son funciones con exportación nombrada, en `src/component
 - `FondoAnimado`. Contenedor `absolute inset-0` con `aria-hidden="true"` y `pointer-events-none`. Dibuja los elementos decorativos descritos abajo. Requisitos 2.3 a 2.7.
 - `SeccionPropuesta`. `section#propuesta` con fondo celeste. Título, introducción y cuadrícula de tarjetas tomadas de `propuesta`. Cada tarjeta tiene imagen, título y descripción. La clase de hover aplica el levantamiento, la escala de la imagen y el fondo rosa. Requisitos 3.1 a 3.8.
 - `SeccionBienestar`. `section#bienestar` con fondo blanco, título «El bienestar», filete azul, lista de beneficios y párrafo de cierre. No lleva botón de contacto. Requisitos 4.1 a 4.6.
-- `PieDePagina`. `footer#contacto` con fondo lila. En teléfono, logo, íconos y margarita se apilan. Desde `md`, el logo, los íconos de Instagram, Facebook y mail (trazo violeta, al centro, el mail junto a Facebook) y las tres margaritas comparten una fila. La rosa es la mayor. La violeta, a su izquierda, y la azul, a su derecha, son más chicas y no comparten su centro. Giran de a una, en ese orden, y quedan quietas si el visitante reduce el movimiento. La dirección no se escribe. «Desansiarte ©» seguido del año calendario actual queda centrado bajo los íconos, en un cuerpo un poco mayor (`text-sm`). Requisitos 5.1 a 5.5.
+- `SeccionContacto`. `section#contacto` con fondo crema. Título «Contacto», invitación con el mail como `mailto:` y formulario de nombre, correo y mensaje sobre una tarjeta blanca. El envío es `fetch` a `contacto.formulario` con `Accept: application/json`. Un honeypot `_gotcha`, fuera de pantalla y con `aria-hidden`, corta el pedido si viene completo y muestra el mismo éxito. Si falta un campo, si el correo no tiene formato de mail o si solo hay espacios, no se llama a Formspree y el aviso queda junto a ese campo. Si Formspree responde mal o no hay red, se conserva lo escrito y se muestra el aviso de envío. Desde `md`, seis dibujos de trazo suelto en azul quedan a los costados, ocultos al lector de pantalla y sin recibir clics: sol, flor y perro a la izquierda; flor, ave y persona a la derecha. Tamaños distintos, sin alinear e inclinados. En teléfono no se muestran. Requisitos 7.1 a 7.8.
+- `PieDePagina`. `footer` con fondo lila, sin el id `contacto`. En teléfono, logo, íconos y margarita se apilan. Desde `md`, el logo, los íconos de Instagram, Facebook y mail (trazo violeta, al centro, el mail junto a Facebook) y las tres margaritas comparten una fila. La rosa es la mayor. La violeta, a su izquierda, y la azul, a su derecha, son más chicas y no comparten su centro. Giran de a una, en ese orden, y quedan quietas si el visitante reduce el movimiento. La dirección no se escribe en el pie. «Desansiarte ©» seguido del año calendario actual queda centrado bajo los íconos, en un cuerpo un poco mayor (`text-sm`). Requisitos 5.1 a 5.5.
 
 ### Animaciones de fondo
 
@@ -116,7 +121,7 @@ El estado de reposo ya muestra imagen, título y descripción. En táctil, sin h
 
 ### Hook
 
-`useSeccionActiva(idsDeSeccion)` crea un `IntersectionObserver` para cada ancla, incluido el footer, y devuelve el `id` de la zona visible. Una sección cuenta desde el 30 % de su alto, y gana la primera del orden declarado. Si cualquier parte del footer está en pantalla, Contacto gana aunque otra sección siga visible. Si no hay soporte del navegador, devuelve `null` y el header queda sin enlace activo. Desconecta el observador al desmontar.
+`useSeccionActiva(idsDeSeccion)` crea un `IntersectionObserver` para cada ancla de sección y devuelve el `id` de la zona visible. Una sección cuenta desde el 30 % de su alto, y gana la primera del orden declarado. El footer no se observa. Si no hay soporte del navegador, devuelve `null` y el header queda sin enlace activo. Desconecta el observador al desmontar.
 
 ### Datos
 
@@ -124,7 +129,7 @@ El estado de reposo ya muestra imagen, título y descripción. En táctil, sin h
 - `inicio.js`. Eyebrow, `h1`, párrafo, etiquetas de los botones y la imagen de Inicio con su texto alternativo.
 - `propuesta.js`. Título, introducción y cuatro recursos.
 - `bienestar.js`. Título, introducción breve, cinco beneficios y párrafo de cierre.
-- `contacto.js`. Instagram, Facebook, mail y texto de copyright.
+- `contacto.js`. Instagram, Facebook, mail, texto de copyright, textos del formulario y el endpoint de Formspree.
 
 ### Estilos
 
@@ -245,6 +250,13 @@ export const contacto = {
   facebook: 'https://www.facebook.com/p/Desansiarte-Arteterapia-61593527292800/',
   email: 'desansiartesm@gmail.com',
   copyright: `Desansiarte © ${new Date().getFullYear()}`,
+  titulo: 'Contacto',
+  invitacionAntes:
+    'Completá el formulario y te respondemos a la brevedad, o escribinos directamente a ',
+  formulario: 'https://formspree.io/f/mvkrawrl',
+  asunto: 'Consulta desde Desansiarte',
+  mensajeExito: 'Listo. Tu mensaje llegó y te respondemos a la brevedad.',
+  mensajeErrorAntes: 'No se pudo enviar. Probá de nuevo o escribinos a ',
 }
 ```
 
@@ -252,18 +264,18 @@ Cada recurso y la imagen de Inicio suman, en el archivo de datos, el import del 
 
 | Dato | Regla |
 | --- | --- |
-| `enlacesNavegacion[].id` | Coincide con el `id` de una sección o del footer. |
+| `enlacesNavegacion[].id` | Coincide con el `id` de una sección. El footer no entra en esa lista. |
 | `inicio.titulo` | Texto exacto «Arteterapia». |
 | `inicio.subtitulo` | Texto exacto «Cuando las palabras no alcanzan», en el tamaño del título «La propuesta». |
 | `recursos` | Los cuatro recursos, en el orden Pintura, Collage y modelado, Escritura, Música y movimiento. Cada uno con `id`, `titulo`, `descripcion`, imagen y `alt`. |
 | `beneficios` | Los cinco beneficios, en el orden Expresión, Autoestima, Calma, Creatividad y Autoconocimiento. |
 | `bienestar.cierre` | Incluye que el arte acompaña y que no reemplaza un tratamiento psicológico o médico. |
-| `contacto` | Mail, Instagram y Facebook reales. Sin teléfonos. |
+| `contacto` | Mail, Instagram, Facebook y el endpoint de Formspree reales. Sin teléfonos. |
 | `contacto.copyright` | «Desansiarte ©» y el año calendario actual. |
 
 ## Error Handling
 
-El sitio no tiene entradas del usuario ni llamadas de red. Los casos que se cubren:
+El formulario es la única entrada del usuario. Los casos que se cubren:
 
 | Situación | Qué ve el visitante | Qué hace el sistema |
 | --- | --- | --- |
@@ -273,6 +285,9 @@ El sitio no tiene entradas del usuario ni llamadas de red. Los casos que se cubr
 | Pantalla táctil | Tarjetas en reposo, con todo el texto visible | El hover no esconde contenido |
 | JavaScript desactivado | Página en blanco | Fuera de alcance. Se muestra un `noscript` breve en `index.html` |
 | Un `id` de enlace no coincide con una zona | — | La prueba de datos lo detecta antes del build |
+| Un campo está vacío o el correo no tiene formato | El aviso junto a ese campo. El formulario sigue editable | No se llama a Formspree |
+| Formspree responde con error o no hay red | El aviso «No se pudo enviar» y el mail para escribir directo. Lo escrito sigue en el formulario | No se vacía el formulario |
+| El honeypot `_gotcha` viene con texto | El mismo mensaje de éxito | No se llama a Formspree |
 
 ## Testing Strategy
 
@@ -284,7 +299,7 @@ Las pruebas usan Vitest y React Testing Library con `jsdom`. Van junto al archiv
 - `inicio`: el título es «Arteterapia», el subtítulo es «Cuando las palabras no alcanzan» y el párrafo menciona arteterapia.
 - `recursos`: las cuatro tarjetas, sin repetidas, en el orden definido, cada una con imagen y `alt`.
 - `beneficios`: los cinco títulos en el orden definido.
-- `contacto`: el mail es `desansiartesm@gmail.com`, las dos URLs son las del requisito 5.4 y no hay teléfonos.
+- `contacto`: el mail es `desansiartesm@gmail.com`, las dos URLs son las del requisito 5.4, el endpoint es `https://formspree.io/f/mvkrawrl` y no hay teléfonos.
 
 ### Componentes
 
@@ -292,8 +307,9 @@ Las pruebas usan Vitest y React Testing Library con `jsdom`. Van junto al archiv
 - `SeccionInicio`: tiene un único `h1` con el texto definido y los dos botones con destinos `#propuesta` y `#contacto`. El `FondoAnimado` tiene `aria-hidden="true"`. La imagen de Inicio tiene su `alt`.
 - `SeccionPropuesta`: muestra el título «La propuesta», la introducción y una tarjeta por recurso, con imagen y `alt`.
 - `SeccionBienestar`: muestra el título «El bienestar», los cinco beneficios y el cierre. No renderiza un botón de contacto.
-- `PieDePagina`: muestra el logo, íconos de Instagram, Facebook y mail con el mail junto a Facebook, el `mailto:` sin la dirección escrita, una margarita rosa, y «Desansiarte ©» con el año calendario actual como última línea. No renderiza enlaces `tel:` ni LinkedIn.
-- `App`: contiene `header`, `main` con tres `section`, y `footer`.
+- `SeccionContacto`: tiene el id `contacto`, la invitación con el `mailto:`, los campos nombre, correo y mensaje, el honeypot `_gotcha` y seis dibujos inclinados, tres por lado, con `hidden md:block`. Un envío válido llama a Formspree. Si falta un campo o el correo no tiene formato, no llama y avisa junto al campo. Si el honeypot viene completo, no llama. Si la respuesta falla, conserva el texto.
+- `PieDePagina`: muestra el logo, íconos de Instagram, Facebook y mail con el mail junto a Facebook, el `mailto:` sin la dirección escrita, una margarita rosa, y «Desansiarte ©» con el año calendario actual como última línea. No renderiza enlaces `tel:` ni LinkedIn. No usa el id `contacto`.
+- `App`: contiene `header`, `main` con cuatro `section`, y `footer`.
 
 ### Verificación manual
 

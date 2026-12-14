@@ -15,7 +15,7 @@ Organizar el código dentro de `src` utilizando las siguientes carpetas:
 
 El ícono del sitio (favicon) está fuera de `src`, en `public/`, porque se referencia con una URL fija desde `index.html`.
 
-No se crean `pages/`, `services/` ni `utils/`: el sitio es una sola página, sin persistencia ni reglas de negocio. Se agregan solo si un requerimiento lo justifica.
+No se crean `pages/`, `services/` ni `utils/`: el sitio es una sola página y el envío del formulario vive en `SeccionContacto`. Se agregan solo si un requerimiento lo justifica.
 
 ## Archivos previstos
 
@@ -33,6 +33,7 @@ src/
     SeccionInicio.jsx
     SeccionPropuesta.jsx
     SeccionBienestar.jsx
+    SeccionContacto.jsx
     PieDePagina.jsx
   hooks/
     useSeccionActiva.js
@@ -56,9 +57,9 @@ src/
 
 ### Components
 
-Contienen el encabezado, el pie de página, las tres secciones del cuerpo y el fondo animado de Inicio. Cada sección es un componente con su propio `id` de ancla.
+Contienen el encabezado, el pie de página, las cuatro secciones del cuerpo y el fondo animado de Inicio. Cada sección es un componente con su propio `id` de ancla. El id `contacto` vive en `SeccionContacto`, no en el footer.
 
-`SeccionPropuesta` muestra las cuatro tarjetas. `SeccionBienestar` muestra la lista de beneficios. No comparten un mismo componente de tarjeta: el hover repetible pertenece solo al medio.
+`SeccionPropuesta` muestra las cuatro tarjetas. `SeccionBienestar` muestra la lista de beneficios. `SeccionContacto` muestra el formulario y los dibujos de los costados. No comparten un mismo componente de tarjeta: el hover repetible pertenece solo al medio.
 
 ### Hooks
 

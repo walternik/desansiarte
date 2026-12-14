@@ -71,8 +71,8 @@ describe('PieDePagina', () => {
     expect(copyright).toBeInTheDocument()
   })
 
-  it('el footer tiene el id "contacto"', () => {
+  it('el footer no usa el id contacto', () => {
     render(<PieDePagina />)
-    expect(document.getElementById('contacto')).toBeInTheDocument()
+    expect(document.querySelector('footer')).not.toHaveAttribute('id', 'contacto')
   })
 })

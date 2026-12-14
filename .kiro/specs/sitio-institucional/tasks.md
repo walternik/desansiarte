@@ -47,12 +47,20 @@
 
 - [x] 7. Implementar el footer
   - Crear `src/components/PieDePagina.jsx` y su prueba.
-  - `footer#contacto` con fondo lila, logo más chico, íconos de Instagram, Facebook y mail en un solo violeta, el mail junto a Facebook y sin la dirección escrita, y una margarita rosa en ese lugar. Desde tablet, logo, íconos y margarita van en una fila. «Desansiarte ©» con el año calendario actual es la última línea.
+  - Footer con fondo lila, sin el id `contacto`, logo más chico, íconos de Instagram, Facebook y mail en un solo violeta, el mail junto a Facebook y sin la dirección escrita, y una margarita rosa en ese lugar. Desde tablet, logo, íconos y margarita van en una fila. «Desansiarte ©» con el año calendario actual es la última línea.
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
 - [x] 8. Armar la página y verificar
-  - Integrar los componentes en `src/App.jsx` y `src/main.jsx`: `header`, `main` con tres `section` y `footer`. Agregar `scroll-margin-top` a las anclas.
+  - Integrar los componentes en `src/App.jsx` y `src/main.jsx`: `header`, `main` con cuatro `section` y `footer`. Agregar `scroll-margin-top` a las anclas.
   - Escribir la prueba de `App`: estructura semántica y que cada enlace del header apunta a un ancla existente.
   - Ejecutar `npm run test`, `npm run lint` y `npm run build` sin errores.
   - Revisar en el navegador el contraste, el hover de las tarjetas, el menú móvil, la primera pantalla en ancho de teléfono, la ausencia de desplazamiento horizontal desde 320 px y la preferencia de reducir movimiento.
   - _Requirements: 1.2, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
+
+- [x] 9. Implementar la sección Contacto
+  - Crear `src/components/SeccionContacto.jsx` y su prueba.
+  - Fondo crema, título «Contacto», invitación con el mail como `mailto:` y formulario de nombre, correo y mensaje que publica en Formspree sin salir de la página.
+  - Honeypot `_gotcha`. Si viene completo, no se llama a Formspree. Si falta un campo o el correo no tiene formato, se avisa junto al campo y no se envía. Si el envío falla, se conserva lo escrito.
+  - Desde tablet, seis dibujos de trazo azul suelto, inclinados y de distinto tamaño: sol, flor y perro a la izquierda; flor, ave y persona a la derecha. En teléfono, ocultos.
+  - El id `contacto` vive en esta sección. El enlace activo de Contacto usa el mismo umbral del 30 % que el resto.
+  - _Requirements: 1.4, 5.3, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8_

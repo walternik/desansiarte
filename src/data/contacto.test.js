@@ -20,6 +20,12 @@ describe('contacto', () => {
     expect(contacto).not.toHaveProperty('telefono')
   })
 
+  it('el formulario apunta al endpoint de Formspree', () => {
+    expect(contacto.formulario).toBe('https://formspree.io/f/mvkrawrl')
+    expect(contacto.titulo).toBe('Contacto')
+    expect(contacto.invitacionAntes).toContain('Completá el formulario')
+  })
+
   it('el copyright incluye «Desansiarte ©» y el año actual', () => {
     const anioActual = new Date().getFullYear().toString()
     expect(contacto.copyright).toContain('Desansiarte ©')

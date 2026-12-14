@@ -15,7 +15,7 @@ inclusion: always
 
 El sitio será una SPA de una sola página, sin backend y sin enrutador.
 
-React gestionará la interfaz. Cada sección del cuerpo es un componente y la página las muestra en orden: Inicio, La propuesta y El bienestar. El footer cierra la página y recibe el ancla de Contacto.
+React gestionará la interfaz. Cada sección del cuerpo es un componente y la página las muestra en orden: Inicio, La propuesta, El bienestar y Contacto. El footer cierra la página. El ancla de Contacto es la sección del formulario.
 
 Vite se utilizará para el desarrollo y la generación del build de producción.
 
@@ -39,7 +39,7 @@ Tailwind CSS se utilizará para los estilos y el diseño responsive. Los colores
 ## Navegación interna
 
 - Los enlaces del header son anclas (`#inicio`, `#propuesta`, `#bienestar`, `#contacto`).
-- `#contacto` apunta al footer. No hay una cuarta sección en el cuerpo.
+- `#contacto` apunta a la sección del formulario. El footer no usa ese id.
 - El desplazamiento suave se activa con CSS (`scroll-behavior: smooth`) y se respeta `prefers-reduced-motion`.
 - Cada ancla lleva `scroll-margin-top` suficiente para que el header fijo no tape el título. El valor cubre la altura real del header, logo y padding incluidos.
 
@@ -51,7 +51,8 @@ Tailwind CSS se utilizará para los estilos y el diseño responsive. Los colores
 - No incorporar servicios de autenticación ni analítica.
 - Evitar dependencias innecesarias.
 - Mantener el código modular y reutilizable.
-- Los datos de contacto son los reales y viven solo en `src/data/contacto.js`: el mail `desansiartesm@gmail.com`, Instagram y Facebook. No inventar teléfonos.
+- Los datos de contacto son los reales y viven solo en `src/data/contacto.js`: el mail `desansiartesm@gmail.com`, Instagram, Facebook y el endpoint de Formspree. No inventar teléfonos.
+- El formulario se envía con `fetch` desde el navegador. No agregar el SDK de Formspree ni un backend propio.
 
 ## Calidad
 
@@ -65,4 +66,4 @@ Tailwind CSS se utilizará para los estilos y el diseño responsive. Los colores
 
 ## Limitaciones
 
-El sitio es informativo y estático. El contacto abre el cliente de correo o la red social correspondiente. No hay formulario de envío.
+El sitio es informativo y estático. El formulario de Contacto publica en Formspree desde el navegador. El mail del pie y el de la invitación abren el cliente de correo. Las redes abren su sitio.

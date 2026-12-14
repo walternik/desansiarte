@@ -14,11 +14,11 @@ describe('App — estructura semántica', () => {
     expect(document.querySelector('main')).toBeInTheDocument()
   })
 
-  it('contiene exactamente tres section dentro de main', () => {
+  it('contiene exactamente cuatro section dentro de main', () => {
     render(<App />)
     const main = document.querySelector('main')
     const secciones = main.querySelectorAll('section')
-    expect(secciones).toHaveLength(3)
+    expect(secciones).toHaveLength(4)
   })
 
   it('contiene un elemento footer', () => {
@@ -41,16 +41,16 @@ describe('App — estructura semántica', () => {
     })
   })
 
-  it('las secciones tienen los ids correctos: inicio, propuesta y bienestar', () => {
+  it('las secciones tienen los ids correctos: inicio, propuesta, bienestar y contacto', () => {
     render(<App />)
     expect(document.getElementById('inicio')).toBeInTheDocument()
     expect(document.getElementById('propuesta')).toBeInTheDocument()
     expect(document.getElementById('bienestar')).toBeInTheDocument()
+    expect(document.getElementById('contacto').tagName).toBe('SECTION')
   })
 
-  it('el footer tiene el id contacto', () => {
+  it('el footer no usa el id contacto', () => {
     render(<App />)
-    const footer = document.querySelector('footer')
-    expect(footer).toHaveAttribute('id', 'contacto')
+    expect(document.querySelector('footer')).not.toHaveAttribute('id', 'contacto')
   })
 })
