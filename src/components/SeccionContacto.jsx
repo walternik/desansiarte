@@ -159,16 +159,23 @@ function DibujosContacto() {
   )
 }
 
-function EnlaceCorreo() {
+function EnlaceCorreo({ conSubrayado = true }) {
+  const claseSubrayado = conSubrayado
+    ? 'underline decoration-current underline-offset-4'
+    : ''
+
   return (
     <a
       href={`mailto:${contacto.email}`}
-      className="font-semibold underline decoration-violeta/40 underline-offset-4 hover:decoration-violeta focus:outline-none focus-visible:ring-2 focus-visible:ring-violeta rounded-sm"
+      className={`font-semibold ${claseSubrayado} focus:outline-none focus-visible:ring-2 focus-visible:ring-violeta rounded-sm`}
     >
       {contacto.email}
     </a>
   )
 }
+
+const claseAviso =
+  'mt-2 rounded-lg bg-lila px-3 py-2 font-body text-base font-semibold leading-relaxed text-violeta'
 
 const claseCampo =
   'w-full min-h-11 rounded-lg border border-violeta/25 bg-blanco px-3 py-3 font-body text-base text-violeta outline-none aria-invalid:border-violeta focus-visible:ring-2 focus-visible:ring-violeta'
@@ -245,7 +252,7 @@ export function SeccionContacto() {
         </h2>
 
         <p className="font-body text-lg leading-relaxed text-violeta">
-          {contacto.invitacionAntes}<EnlaceCorreo />.
+          {contacto.invitacionAntes}<EnlaceCorreo conSubrayado={false} />.
         </p>
 
         {estado === 'enviado' ? (
@@ -289,7 +296,7 @@ export function SeccionContacto() {
                 className={claseCampo}
               />
               {errores.nombre ? (
-                <p id="contacto-nombre-error" role="alert" className="mt-2 font-body text-base font-semibold text-violeta">
+                <p id="contacto-nombre-error" role="alert" className={claseAviso}>
                   {errores.nombre}
                 </p>
               ) : null}
@@ -312,7 +319,7 @@ export function SeccionContacto() {
                 className={claseCampo}
               />
               {errores.correo ? (
-                <p id="contacto-correo-error" role="alert" className="mt-2 font-body text-base font-semibold text-violeta">
+                <p id="contacto-correo-error" role="alert" className={claseAviso}>
                   {errores.correo}
                 </p>
               ) : null}
@@ -334,14 +341,14 @@ export function SeccionContacto() {
                 className={claseCampo}
               />
               {errores.mensaje ? (
-                <p id="contacto-mensaje-error" role="alert" className="mt-2 font-body text-base font-semibold text-violeta">
+                <p id="contacto-mensaje-error" role="alert" className={claseAviso}>
                   {errores.mensaje}
                 </p>
               ) : null}
             </div>
 
             {estado === 'error' ? (
-              <p role="alert" className="font-body text-base font-semibold leading-relaxed text-violeta">
+              <p role="alert" className={claseAviso}>
                 {contacto.mensajeErrorAntes}<EnlaceCorreo />.
               </p>
             ) : null}
