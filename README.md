@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="src/assets/logo.png" alt="Desansiarte — arteterapia" width="200" />
+  <img src="src/assets/encabezado-readme.png" alt="Desansiarte — arteterapia" width="100%" />
 </p>
 
 # Desansiarte — arteterapia
 
-Sitio institucional de Desansiarte, un espacio de arteterapia. Es una sola página, hecha con React, Vite y Tailwind CSS, sin backend ni formularios.
+Sitio institucional de Desansiarte, un espacio de arteterapia. Es una sola página, hecha con React, Vite y Tailwind CSS, sin backend propio. El formulario de Contacto se envía desde el navegador a Formspree.
 
-La página tiene tres secciones —Inicio, La propuesta y El bienestar— y el contacto vive en el pie. El sitio publicado está en [desansiarte.web.app](https://desansiarte.web.app/).
+La página tiene cuatro secciones —Inicio, La propuesta, El bienestar y Contacto— y un pie con las redes, el mail y el copyright. El sitio publicado está en [desansiarte.web.app](https://desansiarte.web.app/).
 
 ## Requisitos
 
@@ -72,7 +72,7 @@ desansiarte/
 └── package.json
 ```
 
-Los textos de la página viven en `src/data/`. El contacto (Instagram, Facebook y mail) está solo en `src/data/contacto.js`.
+Los textos de la página viven en `src/data/`. El mail, las redes y el formulario de contacto están en `src/data/contacto.js`.
 
 ## Solución de problemas
 
